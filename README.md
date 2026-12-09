@@ -16,6 +16,5 @@ int main(void)
         leds |= (1>> i);
         print_bits(leds);
     }
-
     return 0;
 }
