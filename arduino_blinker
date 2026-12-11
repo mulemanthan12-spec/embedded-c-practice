@@ -1,0 +1,19 @@
+#define SET_BIT(reg, n)    ((reg) |=  (1 << (n)))
+#define CLEAR_BIT(reg, n)  ((reg) &= ~(1 << (n)))
+#define TOGGLE_BIT(reg, n) ((reg) ^=  (1 << (n)))
+
+#define LED1 5   // pin 13, the on-board L LED
+#define LED2 3   // pin 11, your external red LED
+
+void setup() {
+    SET_BIT(DDRB, LED1);     // pin 13 becomes an output
+    SET_BIT(DDRB, LED2);     // pin 11 becomes an output
+    SET_BIT(PORTB, LED1);    // LED1 starts ON
+    CLEAR_BIT(PORTB, LED2);  // LED2 starts OFF
+}
+
+void loop() {
+    TOGGLE_BIT(PORTB, LED1);
+    TOGGLE_BIT(PORTB, LED2);
+    delay(500);
+}
